@@ -1,242 +1,557 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Taoyuan Sustainable Travel - Korean Family Edition</title>
+    <meta name="description" content="桃園高鐵站出發，為韓國親子家庭設計的桃園永續旅遊一日行程。含中韓雙語說明、公車備案、地圖連結、費用估算與雨天替代方案。">
+    <title>桃園永續親子一日遊｜韓國家庭雙語指南</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Inter', 'Noto Sans KR', sans-serif; background-color: #f8fafc; }
+        :root {
+            --brand: #2563eb;
+            --brand-dark: #1e3a8a;
+            --leaf: #16a34a;
+            --paper: #f8fafc;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', 'Noto Sans TC', 'Noto Sans KR', sans-serif;
+            background:
+                radial-gradient(circle at top left, rgba(37, 99, 235, 0.12), transparent 32rem),
+                radial-gradient(circle at 85% 8%, rgba(22, 163, 74, 0.10), transparent 26rem),
+                var(--paper);
+        }
+
+        .ko { font-family: 'Noto Sans KR', 'Inter', sans-serif; }
+
+        .card {
+            border-radius: 1.5rem;
+            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+        }
+
         .timeline-dot { position: relative; }
+
         .timeline-dot::before {
             content: '';
             position: absolute;
-            left: -1.65rem;
-            top: 0.5rem;
-            width: 12px;
-            height: 12px;
-            background-color: #3b82f6;
-            border-radius: 50%;
-            border: 2px solid white;
+            left: -1.73rem;
+            top: 0.62rem;
+            width: 14px;
+            height: 14px;
+            background: linear-gradient(135deg, var(--brand), #60a5fa);
+            border-radius: 9999px;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
         }
-        .card { border-radius: 20px; transition: transform 0.2s; }
-        .card:hover { transform: translateY(-4px); }
+
+        .route-card::after {
+            content: '';
+            position: absolute;
+            top: 2.35rem;
+            left: calc(100% - 0.65rem);
+            width: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, #93c5fd, transparent);
+        }
+
+        .route-card:last-child::after { display: none; }
+
+        @media (max-width: 767px) {
+            .route-card::after { display: none; }
+        }
+
+        @media print {
+            header, .no-print { display: none !important; }
+            body { background: #fff; }
+            .card { box-shadow: none !important; border: 1px solid #e2e8f0 !important; }
+            main { padding: 0 !important; max-width: none !important; }
+        }
     </style>
 </head>
-<body class="text-slate-800">
+<body class="text-slate-800 antialiased">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-blue-700 focus:px-4 focus:py-2 focus:text-white">跳到主要內容</a>
 
     <!-- Header -->
-    <header class="bg-white border-b sticky top-0 z-50">
-        <div class="max-w-4xl mx-auto px-6 py-4 flex justify-between items-center">
-            <div>
-                <h1 class="font-bold text-xl tracking-tight text-blue-600">桃園永續旅遊 | 타오위안 지속 가능 여행</h1>
-                <p class="text-xs text-slate-500 uppercase tracking-widest mt-1">Sustainable Itinerary for Korean Families</p>
-            </div>
-            <div class="bg-blue-50 px-3 py-1 rounded-full text-[10px] font-bold text-blue-600 uppercase">
-                1-Day Pass
+    <header class="sticky top-0 z-50 border-b border-slate-200/70 bg-white/90 backdrop-blur-xl">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:px-8">
+            <a href="#main" class="group min-w-0">
+                <p class="text-xs font-black uppercase tracking-[0.25em] text-blue-600">Taoyuan Sustainable Travel</p>
+                <h1 class="truncate text-lg font-black tracking-tight text-slate-950 md:text-xl">桃園永續親子一日遊</h1>
+                <p class="ko hidden text-xs text-slate-500 sm:block">한국 가족을 위한 타오위안 지속가능 여행</p>
+            </a>
+            <nav class="no-print hidden items-center gap-1 rounded-full border border-slate-200 bg-slate-50 p-1 text-sm font-bold text-slate-600 md:flex" aria-label="頁面導覽">
+                <a class="rounded-full px-4 py-2 hover:bg-white hover:text-blue-700" href="#route">路線</a>
+                <a class="rounded-full px-4 py-2 hover:bg-white hover:text-blue-700" href="#timeline">行程</a>
+                <a class="rounded-full px-4 py-2 hover:bg-white hover:text-blue-700" href="#risk">備案</a>
+                <a class="rounded-full px-4 py-2 hover:bg-white hover:text-blue-700" href="#cost">費用</a>
+            </nav>
+            <div class="shrink-0 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-black uppercase tracking-wide text-blue-700 ring-1 ring-blue-100">
+                1-Day Itinerary
             </div>
         </div>
     </header>
 
-    <main class="max-w-4xl mx-auto px-6 py-10 space-y-12">
-        
+    <main id="main" class="mx-auto max-w-6xl space-y-12 px-5 py-8 md:px-8 md:py-12">
+        <!-- Hero -->
+        <section class="grid items-center gap-8 lg:grid-cols-[1.35fr_0.85fr]">
+            <div class="space-y-6">
+                <div class="inline-flex flex-wrap items-center gap-2 rounded-full border border-green-200 bg-white/80 px-3 py-2 text-sm font-bold text-green-700 shadow-sm">
+                    <span aria-hidden="true">🌿</span>
+                    <span>低碳交通・在地食農・親子友善</span>
+                    <span class="ko text-green-600">저탄소 이동 · 로컬푸드 · 가족 친화</span>
+                </div>
+                <div class="space-y-4">
+                    <h2 class="text-4xl font-black leading-tight tracking-tight text-slate-950 md:text-6xl">
+                        從桃園高鐵出發，<br class="hidden md:block">
+                        一天玩進藝術與農場。
+                    </h2>
+                    <p class="ko text-2xl font-black leading-snug text-blue-800 md:text-3xl">
+                        타오위안 HSR역에서 시작하는 예술＋생태농장 1일 코스
+                    </p>
+                    <p class="max-w-3xl text-base leading-8 text-slate-600 md:text-lg">
+                        這份頁面改為韓國家庭也能直接使用的雙語版：把交通不確定性、雨天備案、手機閱讀、地圖連結與旅前檢查清單都放在同一頁。行程以公共運輸優先，若遇到班次延誤則用計程車備案保護孩子體力。
+                    </p>
+                </div>
+                <div class="no-print flex flex-col gap-3 sm:flex-row">
+                    <a class="inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-5 py-3 text-sm font-black text-white shadow-lg shadow-blue-700/20 transition hover:-translate-y-0.5 hover:bg-blue-800" href="https://www.google.com/maps/dir/?api=1&origin=Taoyuan%20HSR%20Station&destination=%E9%99%BD%E6%A6%AE%E7%94%9F%E6%85%8B%E8%BE%B2%E5%A0%B4&waypoints=%E6%A9%AB%E5%B1%B1%E6%9B%B8%E6%B3%95%E8%97%9D%E8%A1%93%E9%A4%A8&travelmode=transit" target="_blank" rel="noopener noreferrer" aria-label="開啟今日 Google Maps 路線">
+                        開啟今日路線 <span aria-hidden="true">↗</span>
+                    </a>
+                    <a class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:text-blue-700" href="https://ebus.tycg.gov.tw/" target="_blank" rel="noopener noreferrer" aria-label="開啟桃園公車動態資訊系統">
+                        查公車動態 <span aria-hidden="true">🚌</span>
+                    </a>
+                    <a class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-black text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-green-200 hover:text-green-700" href="#checklist">
+                        旅前檢查 <span aria-hidden="true">✓</span>
+                    </a>
+                </div>
+                <div class="flex flex-wrap gap-2 text-sm font-bold text-slate-600">
+                    <span class="rounded-full bg-white px-3 py-1.5 shadow-sm ring-1 ring-slate-100">建議對象：6–12 歲孩童家庭</span>
+                    <span class="rounded-full bg-white px-3 py-1.5 shadow-sm ring-1 ring-slate-100">行程時間：09:30–16:30</span>
+                    <span class="rounded-full bg-white px-3 py-1.5 shadow-sm ring-1 ring-slate-100">頁面整理：2026.07.24</span>
+                </div>
+            </div>
+
+            <aside class="card overflow-hidden border border-blue-100 bg-white shadow-xl shadow-blue-900/5">
+                <div class="bg-gradient-to-br from-blue-700 via-blue-600 to-green-500 p-6 text-white">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] opacity-80">Family Trip Card</p>
+                    <h3 class="mt-3 text-2xl font-black">韓國親子旅客重點</h3>
+                    <p class="ko mt-2 text-sm leading-6 text-blue-50">한국 가족이 현장에서 바로 확인할 수 있는 핵심 정보</p>
+                </div>
+                <div class="space-y-4 p-6">
+                    <div class="flex gap-3">
+                        <span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700">1</span>
+                        <div>
+                            <p class="font-black">移動以「少轉乘、可備援」為原則</p>
+                            <p class="ko text-sm leading-6 text-slate-500">환승을 줄이고, 지연 시 택시 대안을 준비합니다.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">2</span>
+                        <div>
+                            <p class="font-black">景點安排先室內後戶外</p>
+                            <p class="ko text-sm leading-6 text-slate-500">오전에는 실내 전시, 오후에는 농장 체험으로 구성했습니다.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700">3</span>
+                        <div>
+                            <p class="font-black">不要只截圖，出發前一定查即時資訊</p>
+                            <p class="ko text-sm leading-6 text-slate-500">버스와 영업시간은 출발 전 실시간으로 확인하세요.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
         <!-- Summary Section -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="card bg-white p-6 shadow-sm border border-slate-100 flex flex-col items-center text-center">
-                <span class="text-2xl mb-2">🌿</span>
-                <h3 class="font-bold text-sm">永續理念</h3>
-                <p class="text-xs text-slate-500">在地食、在地買、低碳大眾運輸優先。</p>
+        <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <article class="card border border-slate-100 bg-white p-6 text-center shadow-sm">
+                <span class="text-3xl" aria-hidden="true">🌿</span>
+                <h3 class="mt-3 text-lg font-black">永續理念</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">在地吃、在地買，優先使用大眾運輸，減少一次性包裝。</p>
+                <p class="ko mt-2 text-sm leading-6 text-slate-500">로컬 소비와 대중교통을 우선합니다.</p>
+            </article>
+            <article class="card border border-slate-100 bg-white p-6 text-center shadow-sm">
+                <span class="text-3xl" aria-hidden="true">👨‍👩‍👧</span>
+                <h3 class="mt-3 text-lg font-black">親子友善</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">以 6–12 歲孩童體力規劃，避開過長步行與連續曝曬。</p>
+                <p class="ko mt-2 text-sm leading-6 text-slate-500">아이들의 체력과 휴식 시간을 고려했습니다.</p>
+            </article>
+            <article class="card border border-slate-100 bg-white p-6 text-center shadow-sm">
+                <span class="text-3xl" aria-hidden="true">📍</span>
+                <h3 class="mt-3 text-lg font-black">核心動線</h3>
+                <p class="mt-2 text-sm leading-6 text-slate-600">桃園高鐵站 → 橫山書法藝術館 → 陽榮生態農場。</p>
+                <p class="ko mt-2 text-sm leading-6 text-slate-500">HSR 타오위안역 → 서예예술관 → 생태농장.</p>
+            </article>
+        </section>
+
+        <!-- Route Map -->
+        <section id="route" class="space-y-5 scroll-mt-24">
+            <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+                <div>
+                    <p class="text-sm font-black uppercase tracking-[0.25em] text-blue-600">Route Overview</p>
+                    <h2 class="mt-2 text-3xl font-black tracking-tight text-slate-950">今日路線圖</h2>
+                    <p class="ko mt-1 text-slate-500">오늘의 이동 경로</p>
+                </div>
+                <p class="max-w-xl text-sm leading-6 text-slate-500">
+                    地圖與交通為輔助工具；實際班次、站牌與步行時間請以出發當天官方資訊及 Google Maps 顯示為準。
+                </p>
             </div>
-            <div class="card bg-white p-6 shadow-sm border border-slate-100 flex flex-col items-center text-center">
-                <span class="text-2xl mb-2">👨‍👩‍👧</span>
-                <h3 class="font-bold text-sm">客群優化</h3>
-                <p class="text-xs text-slate-500">針對 6-12 歲孩童體力規劃，避開陡坡與階梯。</p>
-            </div>
-            <div class="card bg-white p-6 shadow-sm border border-slate-100 flex flex-col items-center text-center">
-                <span class="text-2xl mb-2">📍</span>
-                <h3 class="font-bold text-sm">核心動線</h3>
-                <p class="text-xs text-slate-500">桃園高鐵站 → 橫山書法館 → 陽榮農場。</p>
+
+            <div class="grid gap-4 md:grid-cols-3">
+                <article class="route-card card relative border border-slate-100 bg-white p-5 shadow-sm">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-700 text-lg font-black text-white">A</span>
+                            <h3 class="mt-4 text-xl font-black">桃園高鐵站</h3>
+                            <p class="ko text-sm text-slate-500">HSR 타오위안역</p>
+                        </div>
+                        <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">Start</span>
+                    </div>
+                    <p class="mt-4 text-sm leading-6 text-slate-600">抵達、補水、確認天氣與公車動態。若帶行李，建議先寄物或改用計程車備案。</p>
+                    <a class="no-print mt-4 inline-flex text-sm font-black text-blue-700 hover:text-blue-900" href="https://www.google.com/maps/search/?api=1&query=Taoyuan%20HSR%20Station" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+                </article>
+
+                <article class="route-card card relative border border-slate-100 bg-white p-5 shadow-sm">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-600 text-lg font-black text-white">B</span>
+                            <h3 class="mt-4 text-xl font-black">橫山書法藝術館</h3>
+                            <p class="ko text-sm text-slate-500">헝산 서예예술관</p>
+                        </div>
+                        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700">Indoor</span>
+                    </div>
+                    <p class="mt-4 text-sm leading-6 text-slate-600">室內展覽、書法公園與水岸散步，適合作為抵達後第一站。</p>
+                    <a class="no-print mt-4 inline-flex text-sm font-black text-blue-700 hover:text-blue-900" href="https://www.google.com/maps/search/?api=1&query=%E6%A9%AB%E5%B1%B1%E6%9B%B8%E6%B3%95%E8%97%9D%E8%A1%93%E9%A4%A8" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+                </article>
+
+                <article class="route-card card relative border border-slate-100 bg-white p-5 shadow-sm">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-green-600 text-lg font-black text-white">C</span>
+                            <h3 class="mt-4 text-xl font-black">陽榮生態農場</h3>
+                            <p class="ko text-sm text-slate-500">양롱 생태농장</p>
+                        </div>
+                        <span class="rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">Farm</span>
+                    </div>
+                    <p class="mt-4 text-sm leading-6 text-slate-600">食農教育、動物互動、在地午餐。戶外區較多，雨具與包鞋很重要。</p>
+                    <a class="no-print mt-4 inline-flex text-sm font-black text-green-700 hover:text-green-900" href="https://www.google.com/maps/search/?api=1&query=%E9%99%BD%E6%A6%AE%E7%94%9F%E6%85%8B%E8%BE%B2%E5%A0%B4" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+                </article>
             </div>
         </section>
 
         <!-- Itinerary Timeline -->
-        <section class="space-y-8">
-            <h2 class="text-2xl font-bold border-l-4 border-blue-600 pl-4">行程規劃 (Timeline)</h2>
-            
-            <div class="ml-8 border-l-2 border-slate-100 space-y-12">
-                
+        <section id="timeline" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+                <div>
+                    <p class="text-sm font-black uppercase tracking-[0.25em] text-blue-600">Timeline</p>
+                    <h2 class="mt-2 text-3xl font-black tracking-tight text-slate-950">行程規劃</h2>
+                    <p class="ko mt-1 text-slate-500">상세 일정</p>
+                </div>
+                <p class="max-w-xl text-sm leading-6 text-slate-500">
+                    建議把交通時間抓寬一點。帶孩子旅行時，「準時完成全部景點」不如「保留休息與備案」。
+                </p>
+            </div>
+
+            <div class="ml-7 space-y-10 border-l-2 border-slate-200 pl-7">
                 <!-- 09:30 - Arrival & TMOFA -->
-                <div class="timeline-dot">
-                    <div class="flex flex-col md:flex-row md:items-start gap-4">
-                        <div class="min-w-[120px]">
-                            <span class="text-blue-600 font-bold">09:30 - 11:45</span>
+                <article class="timeline-dot">
+                    <div class="grid gap-4 md:grid-cols-[140px_1fr]">
+                        <div>
+                            <span class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-sm font-black text-blue-700">09:30–11:45</span>
                         </div>
-                        <div class="card bg-white p-6 shadow-sm border border-slate-100 flex-1">
-                            <h3 class="font-bold text-lg mb-2">橫山書法藝術館 (TMOFA)</h3>
-                            <div class="text-sm text-slate-600 space-y-3">
-                                <p><span class="font-bold">活動：</span>參觀展覽、大園尖山考古展示、青塘園散步、拍攝飛機起飛。</p>
-                                <p><span class="font-bold text-blue-600">永續點：</span>綠建築設計，自然採光與水岸景觀融合。</p>
-                                <div class="bg-amber-50 p-3 rounded-lg border border-amber-100 text-xs text-amber-800">
-                                    <strong>韓國家庭貼士：</strong>館內提供飲水機，建議自備環保瓶。二樓有開闊視野，可舒緩孩童在長途飛行後的壓力。
+                        <div class="card border border-slate-100 bg-white p-6 shadow-sm">
+                            <div class="flex flex-col justify-between gap-3 md:flex-row md:items-start">
+                                <div>
+                                    <h3 class="text-2xl font-black text-slate-950">橫山書法藝術館 <span class="ko block text-lg text-blue-700 md:inline">헝산 서예예술관</span></h3>
+                                    <p class="mt-2 text-sm font-bold text-slate-500">抵達後先安排室內展覽，降低天氣與時差造成的不適。</p>
+                                </div>
+                                <span class="w-fit rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-600">平坦・室內廁所・飲水</span>
+                            </div>
+                            <div class="mt-5 grid gap-4 md:grid-cols-2">
+                                <div class="space-y-3 text-sm leading-7 text-slate-600">
+                                    <p><strong>活動：</strong>參觀展覽、書法公園散步、青塘園水岸休息、拍攝飛機起降。</p>
+                                    <p><strong class="text-blue-700">永續點：</strong>以步行與公共運輸銜接，並透過展館與水岸空間理解城市文化與環境共存。</p>
+                                </div>
+                                <div class="rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-7 text-blue-900">
+                                    <p class="font-black">韓國家庭貼士</p>
+                                    <p class="ko mt-1">전시관에서는 조용히 관람해야 하므로, 아이에게 미리 “작은 목소리”를 약속해 주세요. 물병을 가져오면 보충하기 편합니다.</p>
                                 </div>
                             </div>
-                            <div class="mt-4 flex items-center gap-2 text-[10px] text-slate-400 font-mono">
-                                <span>交通：高鐵站步行 1.1km (15分)</span>
-                                <span>地形：全平坦，推車友善</span>
+                            <div class="no-print mt-5 flex flex-wrap gap-2">
+                                <a class="rounded-full bg-blue-700 px-4 py-2 text-sm font-black text-white hover:bg-blue-800" href="https://tmofa.tycg.gov.tw/ch/visit/information/hengshan" target="_blank" rel="noopener noreferrer">館方參觀資訊 ↗</a>
+                                <a class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-black text-slate-700 hover:border-blue-200 hover:text-blue-700" href="https://www.google.com/maps/search/?api=1&query=%E6%A9%AB%E5%B1%B1%E6%9B%B8%E6%B3%95%E8%97%9D%E8%A1%93%E9%A4%A8" target="_blank" rel="noopener noreferrer">地圖導航 ↗</a>
                             </div>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- 12:00 - Transit -->
-                <div class="timeline-dot">
-                    <div class="flex flex-col md:flex-row md:items-start gap-4">
-                        <div class="min-w-[120px]">
-                            <span class="text-blue-600 font-bold">12:00 - 12:30</span>
+                <article class="timeline-dot">
+                    <div class="grid gap-4 md:grid-cols-[140px_1fr]">
+                        <div>
+                            <span class="inline-flex rounded-full bg-blue-50 px-3 py-1 text-sm font-black text-blue-700">12:00–12:40</span>
                         </div>
-                        <div class="card bg-blue-600 p-6 shadow-md text-white flex-1">
-                            <h3 class="font-bold text-lg mb-2 flex items-center gap-2">
-                                🚌 永續移動：低碳公車
-                            </h3>
-                            <p class="text-sm opacity-90 mb-4">從「書法公園站」搭乘 L511 (免費公車) 前往陽榮農場。</p>
-                            <div class="bg-white/10 p-3 rounded-lg">
-                                <p class="text-xs font-bold mb-1 underline">L511 假日建議時刻表 (僅供參考，請隨時檢查動態)：</p>
-                                <ul class="text-[10px] space-y-1">
-                                    <li>上午去程：約 11:30 - 12:15 區間有班次通過。</li>
-                                    <li>*若錯過此班，請改搭 5087 轉乘或使用備案計程車。</li>
-                                </ul>
+                        <div class="card overflow-hidden bg-blue-700 shadow-lg shadow-blue-900/10">
+                            <div class="p-6 text-white">
+                                <h3 class="text-2xl font-black">🚌 永續移動：公車優先，計程車備案</h3>
+                                <p class="mt-3 text-sm leading-7 text-blue-50">
+                                    從書法館周邊站牌前往陽榮生態農場，建議以桃園公車即時系統查詢 L511 或當日可銜接路線。免費公車班次可能較少，請不要只依賴截圖時刻表。
+                                </p>
+                                <p class="ko mt-2 text-sm leading-7 text-blue-100">
+                                    버스 운행 간격이 길 수 있으니, 출발 직전에 실시간 버스 정보를 확인하세요. 20분 이상 지연되면 택시로 전환하는 것이 좋습니다.
+                                </p>
+                                <div class="mt-5 grid gap-3 md:grid-cols-3">
+                                    <div class="rounded-2xl bg-white/10 p-4">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-blue-100">Plan A</p>
+                                        <p class="mt-1 font-black">L511 / 可銜接公車</p>
+                                        <p class="mt-1 text-xs leading-5 text-blue-100">以即時動態確認站牌與抵達時間。</p>
+                                    </div>
+                                    <div class="rounded-2xl bg-white/10 p-4">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-blue-100">Plan B</p>
+                                        <p class="mt-1 font-black">5087 等替代路線</p>
+                                        <p class="mt-1 text-xs leading-5 text-blue-100">若 Google Maps 顯示較順，可優先採用。</p>
+                                    </div>
+                                    <div class="rounded-2xl bg-white/10 p-4">
+                                        <p class="text-xs font-bold uppercase tracking-wider text-blue-100">Plan C</p>
+                                        <p class="mt-1 font-black">計程車 10–15 分</p>
+                                        <p class="mt-1 text-xs leading-5 text-blue-100">親子旅行的體力保險。</p>
+                                    </div>
+                                </div>
+                                <div class="no-print mt-5 flex flex-wrap gap-2">
+                                    <a class="rounded-full bg-white px-4 py-2 text-sm font-black text-blue-700 hover:bg-blue-50" href="https://ebus.tycg.gov.tw/" target="_blank" rel="noopener noreferrer">桃園公車動態 ↗</a>
+                                    <a class="rounded-full border border-white/30 px-4 py-2 text-sm font-black text-white hover:bg-white/10" href="https://www.google.com/maps/dir/?api=1&origin=%E6%A9%AB%E5%B1%B1%E6%9B%B8%E6%B3%95%E8%97%9D%E8%A1%93%E9%A4%A8&destination=%E9%99%BD%E6%A6%AE%E7%94%9F%E6%85%8B%E8%BE%B2%E5%A0%B4&travelmode=transit" target="_blank" rel="noopener noreferrer">Google Transit ↗</a>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                </article>
 
-                <!-- 12:30 - Yangrong Farm -->
-                <div class="timeline-dot">
-                    <div class="flex flex-col md:flex-row md:items-start gap-4">
-                        <div class="min-w-[120px]">
-                            <span class="text-blue-600 font-bold">12:30 - 15:30</span>
+                <!-- 12:40 - Yangrong Farm -->
+                <article class="timeline-dot">
+                    <div class="grid gap-4 md:grid-cols-[140px_1fr]">
+                        <div>
+                            <span class="inline-flex rounded-full bg-green-50 px-3 py-1 text-sm font-black text-green-700">12:40–15:35</span>
                         </div>
-                        <div class="card bg-white p-6 shadow-sm border border-slate-100 flex-1">
-                            <h3 class="font-bold text-lg mb-2">陽榮生態農場 (農事體驗 & 午餐)</h3>
-                            <div class="text-sm text-slate-600 space-y-4">
-                                <div class="bg-green-50 p-4 rounded-xl border border-green-100">
-                                    <p class="font-bold text-green-800 mb-1">永續午餐：在地吃 (Locavore)</p>
-                                    <p class="text-xs">享用農場直採蔬菜、放山雞。門票 100 元可抵消費，減少包裝浪費。</p>
+                        <div class="card border border-slate-100 bg-white p-6 shadow-sm">
+                            <div class="flex flex-col justify-between gap-3 md:flex-row md:items-start">
+                                <div>
+                                    <h3 class="text-2xl font-black text-slate-950">陽榮生態農場 <span class="ko block text-lg text-green-700 md:inline">양롱 생태농장</span></h3>
+                                    <p class="mt-2 text-sm font-bold text-slate-500">午餐與食農教育安排在同一站，減少移動與包裝垃圾。</p>
                                 </div>
-                                <p><span class="font-bold">活動：</span>餵山羊與兔子、釣蝦釣魚體驗、撿雞蛋。</p>
-                                <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 text-xs text-blue-800">
-                                    <strong>韓國家庭貼士：</strong>韓國農場多為體驗型，陽榮更具原始感。建議穿著包鞋以防泥濘，並準備好翻譯軟體與農場主人溝通。
+                                <span class="w-fit rounded-full bg-green-50 px-3 py-1 text-xs font-bold text-green-700">戶外・包鞋・防曬雨具</span>
+                            </div>
+                            <div class="mt-5 grid gap-4 md:grid-cols-[1fr_0.9fr]">
+                                <div class="space-y-4">
+                                    <div class="rounded-2xl border border-green-100 bg-green-50 p-4">
+                                        <p class="font-black text-green-900">永續午餐：在地吃 Locavore</p>
+                                        <p class="mt-1 text-sm leading-7 text-green-800">優先選擇農場蔬菜、簡餐或多人共享料理，使用入園抵用券折抵，減少外帶包裝與額外移動。</p>
+                                    </div>
+                                    <p class="text-sm leading-7 text-slate-600"><strong>活動：</strong>餵山羊與兔子、釣蝦釣魚體驗、撿雞蛋、觀察農場作物。請提醒孩子溫柔互動，不追逐或餵食未確認食物。</p>
+                                </div>
+                                <div class="rounded-2xl border border-amber-100 bg-amber-50 p-4 text-sm leading-7 text-amber-900">
+                                    <p class="font-black">韓國家庭貼士</p>
+                                    <p class="ko mt-1">한국의 체험 농장보다 더 소박하고 자연스러운 분위기입니다. 흙길이 있을 수 있으니 운동화와 여벌 양말을 준비하세요.</p>
                                 </div>
                             </div>
-                            <div class="mt-4 flex items-center gap-2 text-[10px] text-slate-400 font-mono">
-                                <span>交通：公車下車步行 300m</span>
-                                <span>地形：部分碎石/泥土路，需注意推車晃動</span>
+                            <div class="no-print mt-5 flex flex-wrap gap-2">
+                                <a class="rounded-full bg-green-700 px-4 py-2 text-sm font-black text-white hover:bg-green-800" href="https://travel.tycg.gov.tw/zh-tw/consume/detail/3235" target="_blank" rel="noopener noreferrer">桃園觀光介紹 ↗</a>
+                                <a class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-black text-slate-700 hover:border-green-200 hover:text-green-700" href="https://www.google.com/maps/search/?api=1&query=%E9%99%BD%E6%A6%AE%E7%94%9F%E6%85%8B%E8%BE%B2%E5%A0%B4" target="_blank" rel="noopener noreferrer">地圖導航 ↗</a>
                             </div>
                         </div>
                     </div>
-                </div>
+                </article>
 
                 <!-- 15:45 - Return -->
-                <div class="timeline-dot">
-                    <div class="flex flex-col md:flex-row md:items-start gap-4">
-                        <div class="min-w-[120px]">
-                            <span class="text-blue-600 font-bold">15:45 - 16:30</span>
+                <article class="timeline-dot">
+                    <div class="grid gap-4 md:grid-cols-[140px_1fr]">
+                        <div>
+                            <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-sm font-black text-slate-700">15:45–16:30</span>
                         </div>
-                        <div class="card bg-slate-800 p-6 shadow-sm text-white flex-1">
-                            <h3 class="font-bold text-lg mb-2">啟程返回</h3>
-                            <p class="text-sm opacity-80">由陽榮農場搭乘 L511 回程至桃園高鐵站。</p>
-                            <p class="text-xs mt-2 text-amber-400">注意：此時段為最後一波便利公車，務必提前 10 分鐘至站牌候車。</p>
+                        <div class="card bg-slate-900 p-6 text-white shadow-lg shadow-slate-900/10">
+                            <h3 class="text-2xl font-black">啟程返回 <span class="ko block text-lg text-slate-300 md:inline">귀가 이동</span></h3>
+                            <p class="mt-3 text-sm leading-7 text-slate-300">15:35 前整理物品與上廁所，15:45 開始往站牌或叫車。若當天要接高鐵、機捷或晚餐預約，請直接啟用計程車備案。</p>
+                            <div class="mt-4 rounded-2xl border border-amber-300/30 bg-amber-300/10 p-4 text-sm leading-7 text-amber-100">
+                                <strong>提醒：</strong>親子行程不要壓最後一班車。回程若公車等待超過 20 分鐘，就把「準時回站」放在永續之外的最高優先。
+                            </div>
                         </div>
                     </div>
-                </div>
+                </article>
+            </div>
+        </section>
 
+        <!-- Traveler Tools -->
+        <section class="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
+            <div class="card border border-slate-100 bg-white p-6 shadow-sm">
+                <p class="text-sm font-black uppercase tracking-[0.25em] text-blue-600">Useful Phrases</p>
+                <h2 class="mt-2 text-2xl font-black text-slate-950">給韓國家庭的現場溝通句</h2>
+                <p class="ko mt-1 text-sm text-slate-500">현장에서 보여주기 좋은 중국어 문장</p>
+                <div class="mt-5 space-y-3">
+                    <div class="rounded-2xl bg-slate-50 p-4">
+                        <p class="font-black">請問這班車有到陽榮生態農場附近嗎？</p>
+                        <p class="ko mt-1 text-sm text-slate-500">이 버스가 양롱 생태농장 근처까지 가나요?</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-50 p-4">
+                        <p class="font-black">我們有小朋友，如果等太久可以幫忙叫計程車嗎？</p>
+                        <p class="ko mt-1 text-sm text-slate-500">아이와 함께 있어서 오래 기다리면 택시를 불러 주실 수 있나요?</p>
+                    </div>
+                    <div class="rounded-2xl bg-slate-50 p-4">
+                        <p class="font-black">請問這個餐點會辣嗎？可以不要辣嗎？</p>
+                        <p class="ko mt-1 text-sm text-slate-500">이 음식은 매운가요? 맵지 않게 해 주실 수 있나요?</p>
+                    </div>
+                </div>
+            </div>
+            <div id="checklist" class="card border border-green-100 bg-green-50 p-6 shadow-sm scroll-mt-24">
+                <p class="text-sm font-black uppercase tracking-[0.25em] text-green-700">Before You Go</p>
+                <h2 class="mt-2 text-2xl font-black text-green-950">旅前檢查清單</h2>
+                <p class="ko mt-1 text-sm text-green-700">출발 전 체크리스트</p>
+                <div class="mt-5 grid gap-3 sm:grid-cols-2">
+                    <label class="flex gap-3 rounded-2xl bg-white p-4 text-sm font-bold text-slate-700 shadow-sm"><input type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-green-600">環保水瓶與簡單點心</label>
+                    <label class="flex gap-3 rounded-2xl bg-white p-4 text-sm font-bold text-slate-700 shadow-sm"><input type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-green-600">包鞋、襪子、濕紙巾</label>
+                    <label class="flex gap-3 rounded-2xl bg-white p-4 text-sm font-bold text-slate-700 shadow-sm"><input type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-green-600">帽子、防曬、輕便雨衣</label>
+                    <label class="flex gap-3 rounded-2xl bg-white p-4 text-sm font-bold text-slate-700 shadow-sm"><input type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-green-600">行動電源與翻譯 App</label>
+                    <label class="flex gap-3 rounded-2xl bg-white p-4 text-sm font-bold text-slate-700 shadow-sm"><input type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-green-600">公車 App / Google Maps 已開啟</label>
+                    <label class="flex gap-3 rounded-2xl bg-white p-4 text-sm font-bold text-slate-700 shadow-sm"><input type="checkbox" class="mt-1 h-4 w-4 rounded border-slate-300 text-green-600">計程車備案預算已保留</label>
+                </div>
             </div>
         </section>
 
         <!-- Risk Management -->
-        <section class="bg-rose-50 p-8 rounded-[30px] border border-rose-100 space-y-4">
-            <h2 class="text-xl font-bold text-rose-900 flex items-center gap-2">
-                ⚠️ 風險管理與備案 (Risk Management)
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="space-y-2">
-                    <h4 class="font-bold text-sm text-rose-800">風險 1：公車脫班或客滿</h4>
-                    <p class="text-xs text-rose-700">L511 是中巴，若假日人多可能無法上車。
-                        <br><span class="font-bold underline italic">備案：</span>下載「桃園公車」App 監控即時動態。若延誤超過 20 分鐘，請農場協助叫計程車(車資約 350 元)，以確保孩童不會體力透支。
-                    </p>
+        <section id="risk" class="scroll-mt-24 rounded-[2rem] border border-rose-100 bg-rose-50 p-6 md:p-8">
+            <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+                <div>
+                    <p class="text-sm font-black uppercase tracking-[0.25em] text-rose-600">Risk Management</p>
+                    <h2 class="mt-2 text-3xl font-black text-rose-950">風險管理與備案</h2>
+                    <p class="ko mt-1 text-rose-700">위험 요소와 대안</p>
                 </div>
-                <div class="space-y-2">
-                    <h4 class="font-bold text-sm text-rose-800">風險 2：午後雷陣雨</h4>
-                    <p class="text-xs text-rose-700">陽榮農場多戶外活動，遇雨將無法體驗。
-                        <br><span class="font-bold underline italic">備案：</span>改留在橫山書法藝術館室內區，或前往附近的「華泰名品城」室內育兒區。
-                    </p>
-                </div>
+                <p class="max-w-xl text-sm leading-6 text-rose-700">帶孩子出門時，備案不是破壞行程，而是讓永續旅行能舒服完成。</p>
+            </div>
+            <div class="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-4">
+                <article class="card border border-rose-100 bg-white p-5 shadow-sm">
+                    <h3 class="font-black text-rose-900">公車脫班或客滿</h3>
+                    <p class="mt-2 text-sm leading-6 text-rose-700">出發前與候車時都查即時動態；超過 20 分鐘無車就叫計程車。</p>
+                    <p class="ko mt-2 text-sm leading-6 text-rose-500">20분 이상 지연되면 택시로 전환하세요.</p>
+                </article>
+                <article class="card border border-rose-100 bg-white p-5 shadow-sm">
+                    <h3 class="font-black text-rose-900">午後雷陣雨</h3>
+                    <p class="mt-2 text-sm leading-6 text-rose-700">若雨勢明顯，延長書法館室內時間，或改往華泰名品城等室內空間。</p>
+                    <p class="ko mt-2 text-sm leading-6 text-rose-500">비가 오면 실내 일정으로 변경합니다.</p>
+                </article>
+                <article class="card border border-rose-100 bg-white p-5 shadow-sm">
+                    <h3 class="font-black text-rose-900">農場泥濘或蚊蟲</h3>
+                    <p class="mt-2 text-sm leading-6 text-rose-700">穿包鞋、準備防蚊與換洗襪；推車家庭需接受碎石路晃動。</p>
+                    <p class="ko mt-2 text-sm leading-6 text-rose-500">운동화와 여벌 양말을 준비하세요.</p>
+                </article>
+                <article class="card border border-rose-100 bg-white p-5 shadow-sm">
+                    <h3 class="font-black text-rose-900">孩子體力下降</h3>
+                    <p class="mt-2 text-sm leading-6 text-rose-700">刪減釣魚或撿蛋體驗，保留午餐與動物互動即可。</p>
+                    <p class="ko mt-2 text-sm leading-6 text-rose-500">체력이 떨어지면 체험을 줄이고 휴식하세요.</p>
+                </article>
             </div>
         </section>
 
         <!-- Cost Estimation -->
-        <section class="space-y-4">
-            <h2 class="text-xl font-bold">預估費用 (Estimated Cost - 4人家庭)</h2>
-            <div class="overflow-hidden rounded-2xl border border-slate-200">
-                <table class="w-full text-sm text-left">
-                    <thead class="bg-slate-50 border-b">
+        <section id="cost" class="space-y-5 scroll-mt-24">
+            <div class="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+                <div>
+                    <p class="text-sm font-black uppercase tracking-[0.25em] text-blue-600">Budget</p>
+                    <h2 class="mt-2 text-3xl font-black tracking-tight text-slate-950">預估費用</h2>
+                    <p class="ko mt-1 text-slate-500">예상 비용 — 4인 가족 기준</p>
+                </div>
+                <p class="max-w-xl text-sm leading-6 text-slate-500">以下以 2 大 2 小估算。門票優惠、餐點價格與體驗費可能調整，請以現場與官方公告為準。</p>
+            </div>
+            <div class="overflow-x-auto rounded-3xl border border-slate-200 bg-white shadow-sm">
+                <table class="min-w-[760px] w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-900">
                         <tr>
-                            <th class="px-6 py-3 font-bold">項目</th>
-                            <th class="px-6 py-3 font-bold">說明</th>
-                            <th class="px-6 py-3 font-bold">金額 (TWD)</th>
+                            <th class="px-6 py-4 font-black">項目</th>
+                            <th class="px-6 py-4 font-black">說明</th>
+                            <th class="px-6 py-4 font-black">韓文提示</th>
+                            <th class="px-6 py-4 font-black">金額 TWD</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y">
+                    <tbody class="divide-y divide-slate-100">
                         <tr>
-                            <td class="px-6 py-4">書法館門票</td>
-                            <td class="px-6 py-4">全票 $100 / 學生 $50</td>
-                            <td class="px-6 py-4">$300</td>
+                            <td class="px-6 py-4 font-bold">書法館門票</td>
+                            <td class="px-6 py-4 text-slate-600">成人全票估算；兒童、學生、特殊身分請以館方認定。</td>
+                            <td class="ko px-6 py-4 text-slate-500">할인 여부는 현장 규정에 따릅니다.</td>
+                            <td class="px-6 py-4 font-black">$200–$300</td>
                         </tr>
                         <tr>
-                            <td class="px-6 py-4">陽榮農場門票</td>
-                            <td class="px-6 py-4">$100/人 (可全額抵消費)</td>
-                            <td class="px-6 py-4">$400</td>
+                            <td class="px-6 py-4 font-bold">陽榮農場入園</td>
+                            <td class="px-6 py-4 text-slate-600">以每人 $100 估算，通常可折抵園內消費。</td>
+                            <td class="ko px-6 py-4 text-slate-500">입장권은 현장 소비에 사용할 수 있습니다.</td>
+                            <td class="px-6 py-4 font-black">約 $400</td>
                         </tr>
                         <tr>
-                            <td class="px-6 py-4">在地午餐</td>
-                            <td class="px-6 py-4">農場簡餐/土雞/蔬菜</td>
-                            <td class="px-6 py-4">約 $1,200</td>
+                            <td class="px-6 py-4 font-bold">在地午餐</td>
+                            <td class="px-6 py-4 text-slate-600">農場簡餐、蔬菜、共享料理；依點餐內容調整。</td>
+                            <td class="ko px-6 py-4 text-slate-500">주문 메뉴에 따라 달라집니다.</td>
+                            <td class="px-6 py-4 font-black">$1,200–$1,600</td>
                         </tr>
                         <tr>
-                            <td class="px-6 py-4">交通費</td>
-                            <td class="px-6 py-4">免費公車 / 部分步行</td>
-                            <td class="px-6 py-4">$0 (備案計程車預算 $500)</td>
+                            <td class="px-6 py-4 font-bold">公共運輸</td>
+                            <td class="px-6 py-4 text-slate-600">免費公車或一般公車；以低碳移動為主。</td>
+                            <td class="ko px-6 py-4 text-slate-500">대중교통 우선.</td>
+                            <td class="px-6 py-4 font-black">$0–$150</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4 font-bold">計程車備案</td>
+                            <td class="px-6 py-4 text-slate-600">公車延誤、雨天或孩子疲累時啟用。</td>
+                            <td class="ko px-6 py-4 text-slate-500">비상 예산으로 준비하세요.</td>
+                            <td class="px-6 py-4 font-black">$400–$600</td>
                         </tr>
                         <tr class="bg-blue-50">
-                            <td class="px-6 py-4 font-bold">總計</td>
-                            <td class="px-6 py-4 text-xs">實踐永續低預算、高品質體驗</td>
-                            <td class="px-6 py-4 font-bold text-blue-600">$1,900 - $2,400</td>
+                            <td class="px-6 py-5 text-lg font-black">總計</td>
+                            <td class="px-6 py-5 text-slate-700">不含高鐵、機票與個人購物。</td>
+                            <td class="ko px-6 py-5 text-slate-600">개인 쇼핑 비용 제외.</td>
+                            <td class="px-6 py-5 text-lg font-black text-blue-700">約 $1,800–$3,050</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
 
-        <!-- Reference Sources -->
-        <footer class="pt-10 border-t border-slate-200 text-[10px] text-slate-400 space-y-2">
-            <p>參考資料來源：</p>
-            <ul class="list-disc ml-4 space-y-1">
-                <li>桃園市立橫山書法藝術館官方網站 (tmofa.tycg.gov.tw)</li>
-                <li>桃園市公車動態資訊系統 (ebus.tycg.gov.tw)</li>
-                <li>陽榮生態農場官方社群與 Google Maps 遊客評論 (2024-2025)</li>
-                <li>永續旅遊指南：在地食材消耗與碳足跡計算原則</li>
-            </ul>
-            <div class="mt-8 text-center py-4 bg-slate-50 rounded-xl">
-                <p>Designed for Sustainable Exploration. No Prints Needed - Please Keep Digitally.</p>
+        <!-- Official Links -->
+        <section class="card border border-slate-100 bg-white p-6 shadow-sm">
+            <p class="text-sm font-black uppercase tracking-[0.25em] text-blue-600">Live Links</p>
+            <h2 class="mt-2 text-2xl font-black text-slate-950">出發前最後確認</h2>
+            <p class="ko mt-1 text-sm text-slate-500">출발 전 마지막 확인 링크</p>
+            <div class="no-print mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-4">
+                <a class="rounded-2xl border border-slate-200 p-4 font-black text-slate-700 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700" href="https://tmofa.tycg.gov.tw/ch/visit/information/hengshan" target="_blank" rel="noopener noreferrer">橫山書法館參觀資訊 ↗</a>
+                <a class="rounded-2xl border border-slate-200 p-4 font-black text-slate-700 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700" href="https://ebus.tycg.gov.tw/" target="_blank" rel="noopener noreferrer">桃園公車動態 ↗</a>
+                <a class="rounded-2xl border border-slate-200 p-4 font-black text-slate-700 hover:border-green-200 hover:bg-green-50 hover:text-green-700" href="https://travel.tycg.gov.tw/zh-tw/consume/detail/3235" target="_blank" rel="noopener noreferrer">陽榮農場介紹 ↗</a>
+                <a class="rounded-2xl border border-slate-200 p-4 font-black text-slate-700 hover:border-amber-200 hover:bg-amber-50 hover:text-amber-700" href="https://www.google.com/maps/dir/?api=1&origin=Taoyuan%20HSR%20Station&destination=%E9%99%BD%E6%A6%AE%E7%94%9F%E6%85%8B%E8%BE%B2%E5%A0%B4&waypoints=%E6%A9%AB%E5%B1%B1%E6%9B%B8%E6%B3%95%E8%97%9D%E8%A1%93%E9%A4%A8&travelmode=transit" target="_blank" rel="noopener noreferrer">今日 Google 路線 ↗</a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-slate-200 py-8 text-sm text-slate-500">
+            <div class="grid gap-5 md:grid-cols-[1fr_auto] md:items-end">
+                <div>
+                    <p class="font-black text-slate-700">資料來源與使用提醒</p>
+                    <ul class="mt-3 list-disc space-y-2 pl-5 leading-6">
+                        <li><a class="font-bold text-blue-700 hover:underline" href="https://tmofa.tycg.gov.tw/ch/visit/information/hengshan" target="_blank" rel="noopener noreferrer">桃園市立美術館／橫山書法藝術館參觀資訊</a></li>
+                        <li><a class="font-bold text-blue-700 hover:underline" href="https://ebus.tycg.gov.tw/" target="_blank" rel="noopener noreferrer">桃園市公車動態資訊系統</a></li>
+                        <li><a class="font-bold text-blue-700 hover:underline" href="https://travel.tycg.gov.tw/zh-tw/consume/detail/3235" target="_blank" rel="noopener noreferrer">桃園觀光導覽網／陽榮休閒農場</a></li>
+                        <li>本頁為旅遊規劃輔助，營業時間、票價、班次與天候請以出發當天官方公告和現場資訊為準。</li>
+                    </ul>
+                </div>
+                <div class="rounded-2xl bg-slate-100 px-5 py-4 text-center">
+                    <p class="font-black text-slate-700">Designed for Sustainable Exploration</p>
+                    <p class="mt-1 text-xs">No prints needed — keep this itinerary digitally.</p>
+                </div>
             </div>
         </footer>
-
     </main>
-
-    <script>
-        // 即時資訊模擬功能 (可根據需要擴充)
-        console.log("Restoration_OS: 行程已就緒。建議遊客準備行動電源。");
-    </script>
 </body>
 </html>
